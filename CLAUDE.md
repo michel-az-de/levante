@@ -1,5 +1,7 @@
 # CLAUDE.md — Protocolo Operacional Canônico v4.0 (repo **levante**)
 
+**Plano vivo (D15):** atividade que edita arquivo, roda comando com efeito ou delega a agente começa com um plano em `~/.claude/planos/<sessão>.md`, que passa por banca, é relido a cada ação e vira o handoff. Regra completa na seção D15 de `ATLAS_AGENT_DISCIPLINE_V1`, projetada em `~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md`.
+
 Versão: 4.0 (2026-07-09) — PR-first, issue+branch+PR por tarefa, auto-merge por tier de risco.
 Supersede: a governança trunk-based anterior deste repo. Ver o ADR de adoção (`docs/adr/0004-adocao-policy-v4.md`).
 Status: **VINCULANTE**. Toda sessão Claude Code DEVE seguir.
@@ -120,6 +122,20 @@ decisiva. Itens em **GAPs** (ver PROJETO) não se assume: mantenha o mais simple
 **R14 (mantida).** Comunicação SEMPRE em pt-BR com o usuário. Código/identificadores/commits seguem o padrão do repo
 (convenção de nomes `[ConceitoPT][PadrãoEN]` — ver PROJETO).
 
+**R20 (canônica, 2026-08-10).** **PR conflitante não se entrega ao autor.** Antes de reportar, de
+pedir a label `aprovado` ou de dizer que a tarefa está pronta, conferir
+`gh pr view <N> --json mergeable,mergeStateStatus` e exigir `MERGEABLE`. `CONFLICTING` significa que
+o trunk andou: trazer com `git merge origin/<TRUNK>`, resolver mantendo os dois lados quando a
+mudança for aditiva, revalidar pelo R4 e empurrar. **A conferência vale no instante do relatório,
+não no da abertura da PR.** Com mais de uma sessão na máquina o trunk anda entre uma coisa e outra:
+medido em 2026-08-10 no `atlas`, a PR #41 ficou conflitante três vezes dentro da mesma tarefa, e nas
+três o conflito nasceu depois de o CI já ter fechado verde. **CI verde não é portão completo**,
+porque ele testa a branch e não a integração dela com o trunk de agora.
+
+> As regras R15 a R19 da 4.1 ainda não foram propagadas para este repositório. A R20 mantém o número
+> canônico de propósito: o número identifica a regra em todos os projetos do autor, e o vão aqui é
+> deliberado, não erro.
+
 ## 2. CICLO DE VIDA DA TAREFA
 
 1. **ISSUE** (`gh issue create`, não-bloqueante) — título imperativo; body Contexto/Escopo/**Aceite (checkboxes)**;
@@ -130,6 +146,7 @@ decisiva. Itens em **GAPs** (ver PROJETO) não se assume: mantenha o mais simple
 5. **PR** `gh pr create --title "tipo(escopo): desc"` (título = mensagem do squash) + body `Closes #N`.
 6. **GATE** — detectar checks (`gh pr view --json statusCheckRollup`): há CI (`ci.yml`), então `gh pr checks --watch`;
    e review (`/code-review` + `pr-review-toolkit:review-pr`). O CI cobre rough-cut/dress/polish/codeql.
+   **E** `gh pr view <N> --json mergeable` exigindo `MERGEABLE` (R20), reconferido imediatamente antes de reportar.
 7. **ACEITE** — recusar merge se `## Aceite` da issue tem item não-marcado.
 8. **MERGE por tier:** baixo + verde → `git switch main` + tree limpo → `gh pr merge --squash --delete-branch`.
    Alto → PR fica aberto até label `aprovado` (ou `gh pr merge --auto` se houver branch protection).
@@ -396,8 +413,11 @@ Itens em aberto. Mantenha o mais simples e marque com `TODO`:
 Decididos (não são mais GAPs): idioma = chrome bilíngue PT/EN, conteúdo de artigo continua PT-only, sem hreflang
 (GAP-H reaberto, ver `docs/adr/0005-idioma-chrome-bilingue.md`); **hospedagem = VM conjunta com o Hiram via Docker Compose
 (GAP-J, ver `docs/adr/0003-hospedagem-vm-conjunta-hiram.md`)**; e **contrato de eventos com o Hiram (GAP-I) = HTTP
-`POST /v1/events`, o Levante como tenant do Hiram (ver `docs/adr/0002-emissao-hiram-http.md`)**; e **e-mail de produção = Resend**
-(o provider do dispatcher do Hiram é parametrizável via env — `HIRAM_EMAIL_PROVIDER=resend`; default `smtp`→Mailpit em dev/interino);
+`POST /v1/events`, o Levante como tenant do Hiram (ver `docs/adr/0002-emissao-hiram-http.md`)**; e **e-mail de produção = Twilio
+Email API** (ADR-028 do repo Hiram, aceito em 2026-08-06: uma conta Twilio serve e-mail, SMS e WhatsApp, o que dispensa conta
+de SendGrid ou de Resend). O provider **não** é escolhido por variável de ambiente: é `twilio-email` gravado **por tenant** em
+`tenant_provider_configs` do Hiram, via `PUT /v1/providers/email`, com o segredo protegido por Data Protection. O default de
+plataforma segue `smtp`→Mailpit em dev/interino, que captura e não entrega;
 e **domínio = `felipemichel.com`** (apex canônico, `www`→301; GAP-A, ver `docs/adr/0007-dominio-felipemichel-com.md`) — nada hardcoded,
 sempre via `SITE_URL`/env; indexação e form de newsletter só ligam no cutover D0 pelos flags `SITE_INDEXABLE`/`NEWSLETTER_ENABLED`
 (default off; ver `src/web/src/lib/flags.ts`).
