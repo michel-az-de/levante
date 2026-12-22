@@ -75,6 +75,16 @@
          (GHSA-6527-9fp8-r4x6), corrigido em 2.3.14.
          Remover quando WireMock.Net referenciar >= 2.3.14. -->
     <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+    <!-- Pin transitivo (CentralPackageTransitivePinningEnabled): o Microsoft.Bcl.Cryptography 10.0.2
+         trazido pelo Microsoft.IdentityModel.Tokens 8.19.1 (via System.IdentityModel.Tokens.Jwt e
+         JwtBearer) tem NU1903 alto (GHSA-jhxf-6qff-p2jg), corrigido em 10.0.16.
+         Remover quando Microsoft.IdentityModel.Tokens referenciar >= 10.0.16. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <!-- Pin transitivo (CentralPackageTransitivePinningEnabled): o YamlDotNet 16.3.0 trazido pelo
+         WireMock.Net.OpenApiParser 2.11.0 (so nos testes de integracao) tem NU1903 alto
+         (GHSA-r5w3-c3gf-w53h), corrigido em 18.1.2 (unica corrigida; salto de major 16 para 18).
+         Remover quando WireMock.Net referenciar >= 18.1.2. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <!--
