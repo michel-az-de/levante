@@ -6,12 +6,12 @@ type Acao = "confirmar" | "cancelar";
 
 const COPIA: Record<Acao, { carregando: string; ok: string }> = {
   confirmar: {
-    carregando: "Confirmando sua inscricao...",
-    ok: "Inscricao confirmada! Voce vai receber a newsletter.",
+    carregando: "Confirmando sua inscrição...",
+    ok: "Inscrição confirmada! Você vai receber a newsletter.",
   },
   cancelar: {
-    carregando: "Cancelando sua inscricao...",
-    ok: "Inscricao cancelada. Voce nao vai mais receber a newsletter.",
+    carregando: "Cancelando sua inscrição...",
+    ok: "Inscrição cancelada. Você não vai mais receber a newsletter.",
   },
 };
 
@@ -68,7 +68,7 @@ export function AcaoNewsletter({ token, acao }: { token: string; acao: Acao }) {
 
   return (
     <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-200">
-      Link invalido ou expirado. Se preciso, inscreva-se novamente.
+      Link inválido ou expirado. Se preciso, inscreva-se novamente.
     </p>
   );
 }

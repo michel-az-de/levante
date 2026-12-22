@@ -72,6 +72,6 @@ describe("generateMetadata de /artigos/[slug]", () => {
 
     const meta = await generateMetadata({ params: Promise.resolve({ slug: "nao-existe" }) });
 
-    expect(meta.title).toBe("Artigo nao encontrado");
+    expect(meta.title).toBe("Artigo não encontrado");
   });
 });

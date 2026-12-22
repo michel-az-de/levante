@@ -3,7 +3,8 @@ import { Idioma } from "@/components/Idioma";
 
 /**
  * 404 do grupo (site): herda o chrome (header/footer/tema) — cobre o notFound()
- * de artigo/categoria. URLs fora do grupo continuam caindo no app/not-found.tsx.
+ * de artigo/categoria. URL sem rota cai no app/not-found.tsx, que monta esta
+ * mesma página dentro da casca do site (#186).
  */
 export default function NotFoundSite() {
   return (

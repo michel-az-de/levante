@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AcaoNewsletter } from "@/components/AcaoNewsletter";
 
 export const metadata: Metadata = {
-  title: "Confirmar inscricao",
+  title: "Confirmar inscrição",
   robots: { index: false },
 };
 
@@ -15,7 +15,7 @@ export default async function ConfirmarNewsletterPage({
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-xl flex-col justify-center gap-4 px-6 py-16">
-      <h1 className="text-2xl font-bold tracking-tight">Confirmacao da newsletter</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Confirmação da newsletter</h1>
       <AcaoNewsletter token={token ?? ""} acao="confirmar" />
     </div>
   );

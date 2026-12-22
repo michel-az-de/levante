@@ -63,7 +63,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const artigo = await obterArtigo(slug);
   if (!artigo) {
-    return { title: "Artigo nao encontrado" };
+    return { title: "Artigo não encontrado" };
   }
 
   const caminho = `/artigos/${artigo.slug}`;
