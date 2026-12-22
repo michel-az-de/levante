@@ -46,7 +46,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const dados = await obterCategoria(slug);
   if (!dados) {
-    return { title: "Categoria nao encontrada" };
+    return { title: "Categoria não encontrada" };
   }
 
   const caminho = `/categoria/${dados.categoria.slug}`;

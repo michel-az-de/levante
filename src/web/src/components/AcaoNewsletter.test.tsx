@@ -14,7 +14,7 @@ describe("AcaoNewsletter", () => {
 
     render(<AcaoNewsletter token="tok-123" acao="confirmar" />);
 
-    await waitFor(() => expect(screen.getByText(/Inscricao confirmada/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Inscrição confirmada/i)).toBeTruthy());
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/publico/newsletter/confirmar");
@@ -27,7 +27,7 @@ describe("AcaoNewsletter", () => {
 
     render(<AcaoNewsletter token="tok-9" acao="cancelar" />);
 
-    await waitFor(() => expect(screen.getByText(/Inscricao cancelada/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Inscrição cancelada/i)).toBeTruthy());
   });
 
   it("em 404 mostra erro de link invalido", async () => {
@@ -35,7 +35,7 @@ describe("AcaoNewsletter", () => {
 
     render(<AcaoNewsletter token="tok-x" acao="confirmar" />);
 
-    await waitFor(() => expect(screen.getByText(/Link invalido/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Link inválido/i)).toBeTruthy());
   });
 
   it("sem token nao chama a API e mostra erro", async () => {
@@ -44,7 +44,7 @@ describe("AcaoNewsletter", () => {
 
     render(<AcaoNewsletter token="" acao="confirmar" />);
 
-    await waitFor(() => expect(screen.getByText(/Link invalido/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/Link inválido/i)).toBeTruthy());
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

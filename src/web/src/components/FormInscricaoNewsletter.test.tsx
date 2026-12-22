@@ -17,7 +17,7 @@ describe("FormInscricaoNewsletter", () => {
     fireEvent.change(screen.getByLabelText("Seu e-mail"), { target: { value: "ana@exemplo.com" } });
     fireEvent.click(screen.getByRole("button", { name: "Inscrever" }));
 
-    await waitFor(() => expect(screen.getByText(/e-mail de confirmacao/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/e-mail de confirmação/i)).toBeTruthy());
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/publico/newsletter");
@@ -33,6 +33,6 @@ describe("FormInscricaoNewsletter", () => {
     fireEvent.click(screen.getByRole("button", { name: "Inscrever" }));
 
     await waitFor(() => expect(screen.getByText(/Verifique o e-mail/i)).toBeTruthy());
-    expect(screen.queryByText(/e-mail de confirmacao/i)).toBeNull();
+    expect(screen.queryByText(/e-mail de confirmação/i)).toBeNull();
   });
 });

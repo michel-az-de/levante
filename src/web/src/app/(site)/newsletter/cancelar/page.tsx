@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AcaoNewsletter } from "@/components/AcaoNewsletter";
 
 export const metadata: Metadata = {
-  title: "Cancelar inscricao",
+  title: "Cancelar inscrição",
   robots: { index: false },
 };
 

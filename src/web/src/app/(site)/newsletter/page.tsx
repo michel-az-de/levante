@@ -27,13 +27,13 @@ export default function NewsletterPage() {
         <>
           <FormInscricaoNewsletter />
           <p className="text-xs text-site-faint">
-            Ao se inscrever, voce consente em receber e-mails do Levante. Confirmamos seu e-mail
+            Ao se inscrever, você consente em receber e-mails do Levante. Confirmamos seu e-mail
             antes de enviar qualquer coisa (double opt-in) e cada mensagem traz um link de
             descadastro.
           </p>
         </>
       ) : (
-        <p className="text-site-fg2">A newsletter estara disponivel em breve. Volte logo.</p>
+        <p className="text-site-fg2">A newsletter estará disponível em breve. Volte logo.</p>
       )}
     </div>
   );

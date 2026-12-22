@@ -32,10 +32,10 @@ export function FormInscricaoNewsletter() {
       } else if (resposta.status === 400) {
         setErro("Verifique o e-mail e tente novamente.");
       } else {
-        setErro("Nao foi possivel inscrever. Tente novamente.");
+        setErro("Não foi possível inscrever. Tente novamente.");
       }
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setEnviando(false);
     }
@@ -44,7 +44,7 @@ export function FormInscricaoNewsletter() {
   if (enviado) {
     return (
       <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800 dark:bg-green-950 dark:text-green-200">
-        Quase la! Enviamos um e-mail de confirmacao. Clique no link para concluir a inscricao.
+        Quase lá! Enviamos um e-mail de confirmação. Clique no link para concluir a inscrição.
       </p>
     );
   }
@@ -64,7 +64,7 @@ export function FormInscricaoNewsletter() {
       {/* Honeypot: escondido de humanos; bots preenchem e sao descartados no servidor. */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Nao preencha este campo
+          Não preencha este campo
           <input
             type="text"
             tabIndex={-1}
