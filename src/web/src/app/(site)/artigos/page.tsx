@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Artigos",
-  description: "Artigos tecnicos publicados no Levante.",
+  description: "Artigos técnicos publicados no Levante.",
   alternates: { canonical: "/artigos" },
   openGraph: { title: "Artigos", url: "/artigos" },
 };

@@ -37,7 +37,7 @@ export default function AdminArtigosPage() {
         setArtigos(data ?? []);
       })
       .catch(() => {
-        setErro("Falha de conexao ao carregar os artigos.");
+        setErro("Falha de conexão ao carregar os artigos.");
         setArtigos([]);
       });
   }, [router]);
@@ -62,7 +62,7 @@ export default function AdminArtigosPage() {
       }
       carregar();
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setOcupado(false);
     }

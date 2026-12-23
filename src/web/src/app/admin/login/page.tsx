@@ -19,12 +19,12 @@ export default function AdminLoginPage() {
     try {
       const autenticado = await entrarComoAdmin(email, senha);
       if (!autenticado) {
-        setErro("Credenciais invalidas.");
+        setErro("Credenciais inválidas.");
         return;
       }
       router.push("/admin");
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setEnviando(false);
     }

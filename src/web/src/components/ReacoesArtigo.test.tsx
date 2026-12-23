@@ -59,4 +59,39 @@ describe("ReacoesArtigo", () => {
     expect(url).toBe("/api/publico/artigos/a1/reacoes/Curtir");
     expect(init.method).toBe("DELETE");
   });
+
+  it("avisa com acento quando o servidor recusa a reação", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 500 }))
+      .mockResolvedValueOnce(new Response(null, { status: 500 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<ReacoesArtigo artigoId="a1" />);
+    fireEvent.click(botaoCurtir());
+
+    expect(await screen.findByText("Não foi possível registrar sua reação. Tente novamente.")).toBeTruthy();
+  });
+
+  it("avisa com acento quando a rede falha", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(null, { status: 500 }))
+      .mockRejectedValueOnce(new Error("rede"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    render(<ReacoesArtigo artigoId="a1" />);
+    fireEvent.click(botaoCurtir());
+
+    expect(await screen.findByText("Falha de conexão. Tente novamente.")).toBeTruthy();
+  });
+
+  it("rotula a seção como Reações", () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
+
+    render(<ReacoesArtigo artigoId="a1" />);
+
+    expect(screen.getByRole("region", { name: "Reações" })).toBeTruthy();
+  });
+
 });
