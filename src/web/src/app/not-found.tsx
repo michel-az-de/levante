@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import SiteLayout from "@/app/(site)/layout";
 import NotFoundSite from "@/app/(site)/not-found";
+
+export const metadata: Metadata = { title: "Página não encontrada" };
 
 /**
  * 404 de URL sem rota. O Next só entrega o (site)/not-found.tsx quando uma

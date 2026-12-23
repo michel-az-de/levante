@@ -1,6 +1,12 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, configure, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReacoesArtigo } from "@/components/ReacoesArtigo";
+
+// A primeira getByRole do arquivo é fria: custa de 0,3 a 1,4 s (as seguintes, de 4 a 80 ms). Dentro
+// do waitFor ela prende o laço além do prazo padrão de 1 s e o teste cai com "expected 'Curtir 0'
+// to contain '2'". getByText custa ~1 ms; a folga cobre o resto da carga da máquina.
+configure({ asyncUtilTimeout: 5_000 });
+vi.setConfig({ testTimeout: 15_000 });
 
 function respostaJson(dados: unknown): Response {
   return new Response(JSON.stringify(dados), {
@@ -10,7 +16,7 @@ function respostaJson(dados: unknown): Response {
 }
 
 function botaoCurtir(): HTMLElement {
-  return screen.getByRole("button", { name: /Curtir/ });
+  return screen.getByText(/Curtir/);
 }
 
 describe("ReacoesArtigo", () => {
