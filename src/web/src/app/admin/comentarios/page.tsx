@@ -23,7 +23,7 @@ export default function AdminComentariosPage() {
           return;
         }
         if (!response.ok) {
-          setErro("Falha ao carregar a fila de moderacao.");
+          setErro("Falha ao carregar a fila de moderação.");
           setComentarios([]);
           return;
         }
@@ -31,7 +31,7 @@ export default function AdminComentariosPage() {
         setComentarios(data ?? []);
       })
       .catch(() => {
-        setErro("Falha de conexao ao carregar os comentarios.");
+        setErro("Falha de conexão ao carregar os comentários.");
         setComentarios([]);
       });
   }, [router]);
@@ -51,12 +51,12 @@ export default function AdminComentariosPage() {
         return;
       }
       if (!response.ok) {
-        setErro("Falha ao moderar o comentario.");
+        setErro("Falha ao moderar o comentário.");
         return;
       }
       carregar();
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setOcupado(false);
     }
@@ -81,7 +81,7 @@ export default function AdminComentariosPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-16">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">Moderacao de comentarios</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Moderação de comentários</h1>
         <Link href="/admin" className="text-sm text-neutral-500 hover:underline">
           Voltar
         </Link>
@@ -90,7 +90,7 @@ export default function AdminComentariosPage() {
       {erro ? <p className="text-sm text-red-600">{erro}</p> : null}
 
       {comentarios.length === 0 ? (
-        <p className="text-neutral-500">Nenhum comentario pendente.</p>
+        <p className="text-neutral-500">Nenhum comentário pendente.</p>
       ) : (
         <ul className="flex flex-col divide-y divide-neutral-200 dark:divide-neutral-800">
           {comentarios.map((comentario) => (

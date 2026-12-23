@@ -10,4 +10,11 @@ describe("site", () => {
     expect(site.linkedin).toBe("https://www.linkedin.com/in/felipemichelazevedo");
     expect(site.sameAs).toContain(site.linkedin);
   });
+
+  it("escreve com acento o texto do meta description e do JSON-LD", () => {
+    expect(site.descricao).toContain("portfólio técnico");
+    expect(site.descricao).toContain("publicações");
+    expect(site.jobTitle).toBe("Arquiteto de soluções e desenvolvedor sênior .NET / full stack");
+  });
+
 });

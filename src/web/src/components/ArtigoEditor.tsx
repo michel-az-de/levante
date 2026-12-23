@@ -132,7 +132,7 @@ export function ArtigoEditor({
       }
     } catch {
       // Rejeicao de rede (API fora/CORS): openapi-fetch rejeita a promise.
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setEnviando(false);
     }
@@ -144,7 +144,7 @@ export function ArtigoEditor({
   return (
     <form onSubmit={enviar} className="flex flex-col gap-5">
       <label className="flex flex-col gap-1 text-sm">
-        Titulo
+        Título
         <input
           type="text"
           required
@@ -167,7 +167,7 @@ export function ArtigoEditor({
       </label>
 
       <label className="flex flex-col gap-1 text-sm">
-        Resumo (ate 280 caracteres)
+        Resumo (até 280 caracteres)
         <textarea
           required
           maxLength={280}
@@ -219,16 +219,16 @@ export function ArtigoEditor({
       </label>
 
       <div className="flex flex-col gap-1 text-sm">
-        Conteudo (markdown)
+        Conteúdo (markdown)
         <div className="flex flex-wrap gap-1">
           <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("**", "**", "negrito")}>
             Negrito
           </button>
-          <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("_", "_", "italico")}>
-            Italico
+          <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("_", "_", "itálico")}>
+            Itálico
           </button>
           <button type="button" className={botaoToolbar} onClick={() => prefixarLinha("## ")}>
-            Titulo
+            Título
           </button>
           <button type="button" className={botaoToolbar} onClick={() => prefixarLinha("- ")}>
             Lista
@@ -236,8 +236,8 @@ export function ArtigoEditor({
           <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("[", "](https://)", "texto")}>
             Link
           </button>
-          <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("`", "`", "codigo")}>
-            Codigo
+          <button type="button" className={botaoToolbar} onClick={() => envolverSelecao("`", "`", "código")}>
+            Código
           </button>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
@@ -253,7 +253,7 @@ export function ArtigoEditor({
             {conteudo.trim() ? (
               <Markdown>{conteudo}</Markdown>
             ) : (
-              <p className="text-sm text-neutral-400">Preview do conteudo aparece aqui.</p>
+              <p className="text-sm text-neutral-400">Preview do conteúdo aparece aqui.</p>
             )}
           </div>
         </div>

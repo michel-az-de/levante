@@ -31,12 +31,12 @@ export function FormComentario({ artigoId, artigoSlug }: { artigoId: string; art
         setAutor("");
         setTexto("");
       } else if (resposta.status === 400) {
-        setErro("Verifique o nome e o comentario e tente novamente.");
+        setErro("Verifique o nome e o comentário e tente novamente.");
       } else {
-        setErro("Nao foi possivel enviar. Tente novamente.");
+        setErro("Não foi possível enviar. Tente novamente.");
       }
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setEnviando(false);
     }
@@ -45,7 +45,7 @@ export function FormComentario({ artigoId, artigoSlug }: { artigoId: string; art
   if (enviado) {
     return (
       <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-800 dark:bg-green-950 dark:text-green-200">
-        Comentario enviado. Ele aparece assim que for aprovado na moderacao.
+        Comentário enviado. Ele aparece assim que for aprovado na moderação.
       </p>
     );
   }
@@ -68,15 +68,15 @@ export function FormComentario({ artigoId, artigoSlug }: { artigoId: string; art
         rows={3}
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
-        placeholder="Escreva um comentario"
-        aria-label="Comentario"
+        placeholder="Escreva um comentário"
+        aria-label="Comentário"
         className="rounded-md border border-neutral-300 px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900"
       />
 
       {/* Honeypot: escondido de humanos; bots preenchem e sao descartados no servidor. */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Nao preencha este campo
+          Não preencha este campo
           <input
             type="text"
             tabIndex={-1}

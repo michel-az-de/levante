@@ -97,7 +97,7 @@ export default function EditarArtigoPage() {
       {erroCarregar ? (
         <p className="text-sm text-red-600">Falha ao carregar o artigo. Tente novamente.</p>
       ) : naoEncontrado || !inicial ? (
-        <p className="text-neutral-500">Artigo nao encontrado.</p>
+        <p className="text-neutral-500">Artigo não encontrado.</p>
       ) : (
         <ArtigoEditor inicial={inicial} textoAcao="Salvar" onSubmit={salvar} />
       )}

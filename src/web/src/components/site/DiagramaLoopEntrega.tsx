@@ -52,7 +52,7 @@ export function DiagramaLoopEntrega() {
       viewBox="0 0 780 200"
       className="mx-auto block h-auto w-full max-w-[720px] font-site-mono"
       role="img"
-      aria-label="Loop de entrega: arquiteto, plano, revisao adversarial, codigo, prova em runtime, entrega"
+      aria-label="Loop de entrega: arquiteto, plano, revisão adversarial, código, prova em runtime, entrega"
     >
       {NOS.map((no) => {
         const cx = no.x + no.w / 2;

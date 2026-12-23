@@ -33,10 +33,10 @@ export function Comentarios({ artigoId, artigoSlug }: { artigoId: string; artigo
 
   return (
     <section
-      aria-label="Comentarios"
+      aria-label="Comentários"
       className="flex flex-col gap-4 border-t border-neutral-200 pt-6 dark:border-neutral-800"
     >
-      <h2 className="text-xl font-semibold tracking-tight">Comentarios</h2>
+      <h2 className="text-xl font-semibold tracking-tight">Comentários</h2>
 
       {comentarios && comentarios.length > 0 ? (
         <ul className="flex flex-col gap-4">

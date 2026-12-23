@@ -8,17 +8,17 @@ describe("FormComentario", () => {
     vi.unstubAllGlobals();
   });
 
-  it("envia autor/texto/slug (+ honeypot) e mostra aviso de moderacao no 202", async () => {
+  it("envia autor/texto/slug (+ honeypot) e mostra aviso de moderação no 202", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 202 }));
     vi.stubGlobal("fetch", fetchMock);
 
     render(<FormComentario artigoId="a1" artigoSlug="meu-artigo" />);
 
     fireEvent.change(screen.getByLabelText("Seu nome"), { target: { value: "Ana" } });
-    fireEvent.change(screen.getByLabelText("Comentario"), { target: { value: "Otimo!" } });
+    fireEvent.change(screen.getByLabelText("Comentário"), { target: { value: "Otimo!" } });
     fireEvent.click(screen.getByRole("button", { name: "Comentar" }));
 
-    await waitFor(() => expect(screen.getByText(/aprovado na moderacao/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/aprovado na moderação/i)).toBeTruthy());
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/publico/artigos/a1/comentarios");
@@ -36,10 +36,40 @@ describe("FormComentario", () => {
 
     render(<FormComentario artigoId="a1" artigoSlug="meu-artigo" />);
     fireEvent.change(screen.getByLabelText("Seu nome"), { target: { value: "Ana" } });
-    fireEvent.change(screen.getByLabelText("Comentario"), { target: { value: "x" } });
+    fireEvent.change(screen.getByLabelText("Comentário"), { target: { value: "x" } });
     fireEvent.click(screen.getByRole("button", { name: "Comentar" }));
 
     await waitFor(() => expect(screen.getByText(/Verifique o nome/i)).toBeTruthy());
-    expect(screen.queryByText(/aprovado na moderacao/i)).toBeNull();
+    expect(screen.queryByText(/aprovado na moderação/i)).toBeNull();
   });
+
+  it("em erro do servidor pede para tentar de novo, com acento", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
+
+    render(<FormComentario artigoId="a1" artigoSlug="meu-artigo" />);
+    fireEvent.change(screen.getByLabelText("Seu nome"), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByLabelText("Comentário"), { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comentar" }));
+
+    await waitFor(() => expect(screen.getByText("Não foi possível enviar. Tente novamente.")).toBeTruthy());
+  });
+
+  it("sem rede mostra a falha de conexão, com acento", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("rede")));
+
+    render(<FormComentario artigoId="a1" artigoSlug="meu-artigo" />);
+    fireEvent.change(screen.getByLabelText("Seu nome"), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByLabelText("Comentário"), { target: { value: "x" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comentar" }));
+
+    await waitFor(() => expect(screen.getByText("Falha de conexão. Tente novamente.")).toBeTruthy());
+  });
+
+  it("rotula o campo de texto e o honeypot em português com acento", () => {
+    render(<FormComentario artigoId="a1" artigoSlug="meu-artigo" />);
+
+    expect(screen.getByPlaceholderText("Escreva um comentário")).toBeTruthy();
+    expect(screen.getByLabelText(/Não preencha este campo/)).toBeTruthy();
+  });
+
 });

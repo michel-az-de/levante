@@ -52,11 +52,22 @@ describe("ArtigoEditor", () => {
     expect(screen.getByDisplayValue("**negrito**")).toBeTruthy();
   });
 
+  it.each([
+    ["Itálico", "_itálico_"],
+    ["Código", "`código`"],
+  ])("o botão %s insere o texto de exemplo com acento", (nome, esperado) => {
+    renderizar(vi.fn().mockResolvedValue(null));
+
+    fireEvent.click(screen.getByRole("button", { name: nome }));
+
+    expect(screen.getByDisplayValue(esperado)).toBeTruthy();
+  });
+
   it("submete com os valores preenchidos e as tags ja parseadas", async () => {
     const onSubmit = vi.fn().mockResolvedValue(null);
     const { container } = renderizar(onSubmit);
 
-    fireEvent.change(screen.getByLabelText("Titulo"), { target: { value: "Meu Artigo" } });
+    fireEvent.change(screen.getByLabelText("Título"), { target: { value: "Meu Artigo" } });
     fireEvent.change(screen.getByPlaceholderText("clean-architecture-na-pratica"), { target: { value: "meu-artigo" } });
     fireEvent.change(screen.getByLabelText(/Resumo/), { target: { value: "Resumo." } });
     fireEvent.change(container.querySelector("textarea[rows='18']")!, { target: { value: "# Conteudo" } });
@@ -88,12 +99,12 @@ describe("ArtigoEditor", () => {
     expect(await screen.findByText("Slug ja existe.")).toBeTruthy();
   });
 
-  it("exibe 'Falha de conexao' quando o onSubmit rejeita (rede)", async () => {
+  it("exibe 'Falha de conexão' quando o onSubmit rejeita (rede)", async () => {
     const { container } = renderizar(vi.fn().mockRejectedValue(new Error("network")));
 
     fireEvent.submit(container.querySelector("form")!);
 
-    expect(await screen.findByText(/Falha de conexao/)).toBeTruthy();
+    expect(await screen.findByText(/Falha de conexão/)).toBeTruthy();
   });
 
   it("desabilita o botao enquanto envia e reabilita ao terminar", async () => {

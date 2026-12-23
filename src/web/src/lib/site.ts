@@ -14,9 +14,9 @@ export const site = {
   nome: "Felipe Michel de Azevedo",
   autor: "Felipe Michel de Azevedo",
   linkedin,
-  jobTitle: "Arquiteto de solucoes e desenvolvedor senior .NET / full stack",
+  jobTitle: "Arquiteto de soluções e desenvolvedor sênior .NET / full stack",
   descricao:
-    "Plataforma pessoal e portfolio tecnico de Felipe Michel de Azevedo: blog tecnico, publicacoes e vitrine de projetos.",
+    "Plataforma pessoal e portfólio técnico de Felipe Michel de Azevedo: blog técnico, publicações e vitrine de projetos.",
   // Perfis publicos do Person: GitHub pessoal + LinkedIn.
   sameAs: [`https://github.com/${perfilGithub}`, linkedin],
   knowsAbout: [

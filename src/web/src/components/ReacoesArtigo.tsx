@@ -68,10 +68,10 @@ export function ReacoesArtigo({ artigoId }: { artigoId: string }) {
       if (resposta.ok) {
         setReacoes((await resposta.json()) as ReacoesView);
       } else {
-        setErro("Nao foi possivel registrar sua reacao. Tente novamente.");
+        setErro("Não foi possível registrar sua reação. Tente novamente.");
       }
     } catch {
-      setErro("Falha de conexao. Tente novamente.");
+      setErro("Falha de conexão. Tente novamente.");
     } finally {
       setOcupado(false);
     }
@@ -79,7 +79,7 @@ export function ReacoesArtigo({ artigoId }: { artigoId: string }) {
 
   return (
     <section
-      aria-label="Reacoes"
+      aria-label="Reações"
       className="flex flex-col gap-2 border-t border-neutral-200 pt-4 dark:border-neutral-800"
     >
       <div className="flex flex-wrap gap-2">
