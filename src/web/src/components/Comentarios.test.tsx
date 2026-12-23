@@ -46,4 +46,14 @@ describe("Comentarios", () => {
 
     await waitFor(() => expect(screen.getByText(/Seja o primeiro/i)).toBeTruthy());
   });
+
+  it("titula a seção com acento", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(respostaJson([])));
+
+    render(<Comentarios artigoId="a1" artigoSlug="meu-artigo" />);
+
+    expect(screen.getByRole("heading", { name: "Comentários" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Comentários" })).toBeTruthy();
+    await waitFor(() => expect(screen.getByText(/Seja o primeiro/i)).toBeTruthy());
+  });
 });
