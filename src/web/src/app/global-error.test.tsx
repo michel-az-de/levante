@@ -3,14 +3,17 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import GlobalError from "@/app/global-error";
 
 describe("global-error", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("explica o erro com acento e oferece nova tentativa e volta ao início", () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
-    const reset = vi.fn();
+    const tentarDeNovo = vi.fn();
 
     // O arquivo traz o próprio <html>: o React o monta no documento, não no contêiner.
-    render(<GlobalError error={new Error("x")} reset={reset} />, { container: document });
+    render(<GlobalError error={new Error("x")} unstable_retry={tentarDeNovo} />, { container: document });
 
     expect(screen.getByRole("heading", { name: "Algo deu errado" })).toBeTruthy();
     expect(screen.getByText(/Você pode tentar de novo ou voltar ao início\./)).toBeTruthy();
@@ -19,7 +22,7 @@ describe("global-error", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
 
-    expect(reset).toHaveBeenCalledTimes(1);
+    expect(tentarDeNovo).toHaveBeenCalledTimes(1);
     // ~1 s isolado; numa rodada cheia com a máquina carregada estourou os 5 s padrão.
   }, 15_000);
 });

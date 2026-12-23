@@ -7,16 +7,21 @@ import "./globals.css";
 /**
  * Último recurso: erro no layout raiz derruba a casca inteira e o Next troca o
  * layout por este arquivo, que por isso traz o próprio <html>, <body> e o CSS.
- * Não usa cabeçalho nem provedor de idioma (só pt-BR). Componente de cliente não
- * exporta metadata, então o título vai no <title>. Só vale em produção; em
- * desenvolvimento o overlay de erro do Next aparece no lugar.
+ * Não usa cabeçalho nem provedor de idioma (só pt-BR), nem o script de tema nem as
+ * fontes do layout raiz: aparece no tema escuro, com a fonte do sistema. Componente
+ * de cliente não exporta metadata, então o título vai no <title>. Só vale em
+ * produção; em desenvolvimento o overlay de erro do Next aparece no lugar.
+ *
+ * O botão usa unstable_retry, que busca o servidor de novo antes de montar outra
+ * vez: o reset só limpa o estado, e o erro do layout raiz (que vem do servidor)
+ * voltaria na hora.
  */
 export default function GlobalError({
   error,
-  reset,
+  unstable_retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  unstable_retry: () => void;
 }) {
   useEffect(() => {
     console.error(error);
@@ -35,7 +40,7 @@ export default function GlobalError({
           <div className="flex gap-5">
             <button
               type="button"
-              onClick={reset}
+              onClick={() => unstable_retry()}
               className="w-fit underline transition-colors hover:text-site-acc"
             >
               Tentar de novo

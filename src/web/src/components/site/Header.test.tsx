@@ -3,6 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/site/Header";
 import { IdiomaProvider } from "@/lib/i18n/IdiomaProvider";
 
+// A primeira getByRole do arquivo é fria (até ~1,4 s medido) e são várias por caso: folga para a carga.
+vi.setConfig({ testTimeout: 15_000 });
+
 const rota = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({
   usePathname: () => rota.pathname,
