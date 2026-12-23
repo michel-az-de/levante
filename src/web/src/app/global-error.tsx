@@ -9,8 +9,7 @@ import "./globals.css";
  * layout por este arquivo, que por isso traz o próprio <html>, <body> e o CSS.
  * Não usa cabeçalho nem provedor de idioma (só pt-BR), nem o script de tema nem as
  * fontes do layout raiz: aparece no tema escuro, com a fonte do sistema. Componente
- * de cliente não exporta metadata, então o título vai no <title>. Só vale em
- * produção; em desenvolvimento o overlay de erro do Next aparece no lugar.
+ * de cliente não exporta metadata, então o título vai no <title>.
  *
  * O botão usa unstable_retry, que busca o servidor de novo antes de montar outra
  * vez: o reset só limpa o estado, e o erro do layout raiz (que vem do servidor)
