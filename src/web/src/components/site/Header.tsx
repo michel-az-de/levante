@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Idioma } from "@/components/Idioma";
 import { IdiomaToggle } from "@/components/IdiomaToggle";
 import { TemaToggle } from "@/components/TemaToggle";
@@ -27,9 +28,15 @@ const BASE_LINK =
 const ICOBTN =
   "border border-site-line2 px-2.5 py-2 font-site-mono text-xs text-site-fg2 transition-colors hover:border-site-acc hover:text-site-acc";
 
+/** Na home a seção está na própria página; fora dela o link volta à home já na seção. */
+function hrefSecao(pathname: string, secao: string): string {
+  return `${pathname === "/" ? "" : "/"}#${secao}`;
+}
+
 /** Nav fixo do site: marca, secoes (scrollspy), toggles, cmd-k e CTA. */
 export function Header() {
   const ativa = useScrollSpy(SECOES);
+  const pathname = usePathname();
 
   function abrirCmdK() {
     window.dispatchEvent(new Event(EVENTO_ABRIR_CMDK));
@@ -54,7 +61,7 @@ export function Header() {
             ) : (
               <a
                 key={item.secao}
-                href={`#${item.secao}`}
+                href={hrefSecao(pathname, item.secao)}
                 className={`${BASE_LINK}${ativa === item.secao ? " text-site-fg after:w-full" : ""}`}
               >
                 <Idioma pt={item.pt} en={item.en} />
@@ -75,7 +82,7 @@ export function Header() {
           <IdiomaToggle className={ICOBTN} />
           <TemaToggle className={ICOBTN} />
           <span className="hidden sm:inline-flex">
-            <Botao href="#contato" variante="acc" tamanho="sm" magnetico>
+            <Botao href={hrefSecao(pathname, "contato")} variante="acc" tamanho="sm" magnetico>
               <Idioma pt="Falar comigo" en="Get in touch" />
             </Botao>
           </span>
